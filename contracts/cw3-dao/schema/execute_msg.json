@@ -10,36 +10,7 @@
       ],
       "properties": {
         "propose": {
-          "type": "object",
-          "required": [
-            "description",
-            "msgs",
-            "title"
-          ],
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "latest": {
-              "anyOf": [
-                {
-                  "$ref": "#/definitions/Expiration"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "msgs": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/CosmosMsg_for_Empty"
-              }
-            },
-            "title": {
-              "type": "string"
-            }
-          }
+          "$ref": "#/definitions/ProposeMsg"
         }
       },
       "additionalProperties": false
@@ -52,21 +23,7 @@
       ],
       "properties": {
         "vote": {
-          "type": "object",
-          "required": [
-            "proposal_id",
-            "vote"
-          ],
-          "properties": {
-            "proposal_id": {
-              "type": "integer",
-              "format": "uint64",
-              "minimum": 0.0
-            },
-            "vote": {
-              "$ref": "#/definitions/Vote"
-            }
-          }
+          "$ref": "#/definitions/VoteMsg"
         }
       },
       "additionalProperties": false
@@ -125,41 +82,7 @@
       ],
       "properties": {
         "update_config": {
-          "type": "object",
-          "required": [
-            "description",
-            "max_voting_period",
-            "name",
-            "proposal_deposit_amount",
-            "proposal_deposit_token_address",
-            "threshold"
-          ],
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "max_voting_period": {
-              "$ref": "#/definitions/Duration"
-            },
-            "name": {
-              "type": "string"
-            },
-            "proposal_deposit_amount": {
-              "$ref": "#/definitions/Uint128"
-            },
-            "proposal_deposit_token_address": {
-              "type": "string"
-            },
-            "refund_failed_proposals": {
-              "type": [
-                "boolean",
-                "null"
-              ]
-            },
-            "threshold": {
-              "$ref": "#/definitions/Threshold"
-            }
-          }
+          "$ref": "#/definitions/Config"
         }
       },
       "additionalProperties": false
@@ -274,6 +197,39 @@
         },
         "denom": {
           "type": "string"
+        }
+      }
+    },
+    "Config": {
+      "type": "object",
+      "required": [
+        "description",
+        "max_voting_period",
+        "name",
+        "proposal_deposit",
+        "threshold"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "max_voting_period": {
+          "$ref": "#/definitions/Duration"
+        },
+        "name": {
+          "type": "string"
+        },
+        "proposal_deposit": {
+          "$ref": "#/definitions/Uint128"
+        },
+        "refund_failed_proposals": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "threshold": {
+          "$ref": "#/definitions/Threshold"
         }
       }
     },
@@ -478,6 +434,38 @@
         }
       ]
     },
+    "ProposeMsg": {
+      "type": "object",
+      "required": [
+        "description",
+        "msgs",
+        "title"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Expiration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "msgs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CosmosMsg_for_Empty"
+          }
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
     "StakingMsg": {
       "description": "The message types of the staking module.\n\nSee https://github.com/cosmos/cosmos-sdk/blob/v0.40.0/proto/cosmos/staking/v1beta1/tx.proto",
       "oneOf": [
@@ -637,6 +625,23 @@
         "abstain",
         "veto"
       ]
+    },
+    "VoteMsg": {
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "vote"
+      ],
+      "properties": {
+        "proposal_id": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "vote": {
+          "$ref": "#/definitions/Vote"
+        }
+      }
     },
     "WasmMsg": {
       "description": "The message types of the wasm module.\n\nSee https://github.com/CosmWasm/wasmd/blob/v0.14.0/x/wasm/internal/types/tx.proto",

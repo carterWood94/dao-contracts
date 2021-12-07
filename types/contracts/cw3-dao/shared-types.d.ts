@@ -43,15 +43,6 @@ export type Threshold = ({
  * The greatest possible value that can be represented is 340282366920938463463.374607431768211455 (which is (2^128 - 1) / 10^18)
  */
 export type Decimal = string;
-export interface Config {
-    [k: string]: unknown;
-    description: string;
-    max_voting_period: Duration;
-    name: string;
-    proposal_deposit: Uint128;
-    refund_failed_proposals?: (boolean | null);
-    threshold: Threshold;
-}
 /**
  * A human readable address.
  *
@@ -62,6 +53,15 @@ export interface Config {
  * This type is immutable. If you really need to mutate it (Really? Are you sure?), create a mutable copy using `let mut mutable = Addr::to_string()` and operate on that `String` instance.
  */
 export type Addr = string;
+export interface Config {
+    [k: string]: unknown;
+    description: string;
+    max_voting_period: Duration;
+    name: string;
+    proposal_deposit: Uint128;
+    refund_failed_proposals?: (boolean | null);
+    threshold: Threshold;
+}
 /**
  * Expiration represents a point in time when some event happens. It can compare with a BlockInfo and will return is_expired() == true once the condition is hit (and for every block in the future)
  */
@@ -240,20 +240,6 @@ export interface Coin {
     amount: Uint128;
     denom: string;
 }
-
-/** Tallys of how many tokens have been cast for each outcome for a
- * proposal. */
-export interface Votes {
-    /** The number of tokens that have been used to vote yes. */
-    yes: Uint128,
-    /** The number of tokens that have been used to vote no. */
-    no: Uint128,
-    /** The number of tokens that have been used to vote abstain. */
-    abstain: Uint128,
-    /** The number of tokens that have been used to vote veto. */
-    veto: Uint128
-}
-
 /**
  * An empty struct that serves as a placeholder in different places, such as contracts that don't set a custom message.
  *
@@ -288,6 +274,13 @@ export type ThresholdResponse = ({
     [k: string]: unknown
     }
     });
+export interface Votes {
+    [k: string]: unknown;
+    abstain: Uint128;
+    no: Uint128;
+    veto: Uint128;
+    yes: Uint128;
+}
 /**
  * Returns the vote (opinion as well as weight counted) as well as the address of the voter who submitted it
  */

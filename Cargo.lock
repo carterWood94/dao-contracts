@@ -290,10 +290,12 @@ dependencies = [
 name = "cw20-stakeable"
 version = "0.1.2"
 dependencies = [
+ "anyhow",
  "cosmwasm-schema",
  "cosmwasm-std",
  "cosmwasm-storage",
  "cw-controllers",
+ "cw-multi-test",
  "cw-storage-plus",
  "cw0",
  "cw2",

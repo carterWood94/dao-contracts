@@ -4,10 +4,10 @@
 * and run the @cosmwasm/ts-codegen generate command to regenerate this file.
 */
 
-import * as _20 from "./DaoVotingCw721Staked.types";
-import * as _21 from "./DaoVotingCw721Staked.client";
+import * as _24 from "./DaoVotingCw721Staked.types";
+import * as _25 from "./DaoVotingCw721Staked.client";
 export namespace contracts {
-  export const DaoVotingCw721Staked = { ..._20,
-    ..._21
+  export const DaoVotingCw721Staked = { ..._24,
+    ..._25
   };
 }
